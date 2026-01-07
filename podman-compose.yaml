@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  nuxt-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nuxt-local-dev
+    container_name: nuxt-local-env
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app:Z
+    command: >
+      sh -c "
+      set -e;
+      if [ ! -d node_modules ]; then
+        echo 'Installing npm dependencies...';
+        npm ci
+      fi;
+      echo 'Nuxt Dev Container ready.';
+      tail -f /dev/null
+      "
