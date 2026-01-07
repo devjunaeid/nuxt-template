@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
     image: nuxt-local-dev
-    container_name: nuxt-local-env
+    container_name: ${LOCAL_DEV_CONTAINER_NAME:-nuxt-dev-env}
     working_dir: /app
     ports:
       - "3000:3000"
