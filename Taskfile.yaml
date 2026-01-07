@@ -34,7 +34,27 @@ tasks:
     cmds:
       - podman-compose down
     silent: true
-  
+
+  # Frontend dev server.
+  dev:
+    desc: Run dev server (localhost:3000).
+    cmds:
+      - podman-compose exec {{.SERVICE}} npm run dev
+    silent: true
+  # Frontend build with arguments`.
+  build:
+    desc: Run build with optional arguments `task build -- {your args (if any)}`.
+    cmds:
+      - podman-compose exec {{.SERVICE}} npm run build {{.CLI_ARGS}}
+    silent: true
+
+  # Frontend: local preview.
+  preview:
+    desc: Run preview(to run this command build you project first) does not support hot-reload.
+    cmds:
+      - podman-compose exec {{.SERVICE}} node .output/server/index.mjs
+    silent: true
+
   # Usage: task npm -- {your arguments} to run npm commnad.
   npm:
     desc: Run npm commands inside dev container.
